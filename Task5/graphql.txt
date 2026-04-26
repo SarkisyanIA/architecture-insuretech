@@ -1,0 +1,41 @@
+scalar Date
+
+# Сущность "Клиент"
+type Client {
+  id: ID!
+  name: String!
+  age: Int!
+
+  documents: [Document!]!
+  relatives: [Relative!]!
+}
+
+# Сущность "Документ"
+type Document {
+  id: ID!
+  type: String!
+  number: String!
+  issueDate: Date!
+  expiryDate: Date!
+}
+
+type Relative {
+  id: ID!
+  relationType: String!
+  name: String!
+  age: Int!
+}
+
+type Query {
+  # Получить клиента по ID (аналог GET /clients/{id})
+  # Позволяет через вложенные поля получить документы и родственников
+  client(id: ID!): Client
+
+  # Альтернативный вариант: отдельные запросы для коллекций,
+  # чтобы избежать обязательной загрузки клиента при нужде только в документах.
+  # (аналог GET /clients/{id}/documents)
+  clientDocuments(clientId: ID!): [Document!]!
+  
+  # (аналог GET /clients/{id}/relatives)
+  clientRelatives(clientId: ID!): [Relative!]!
+}
